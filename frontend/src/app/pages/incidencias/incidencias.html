@@ -1,1 +1,77 @@
-<p>incidencias works!</p>
+<section class="incidencias-page">
+  <h2>Reporte de Incidencias Viales</h2>
+
+  <form class="form-incidencia" (submit)="enviarReporte($event)">
+    <div class="fila">
+      <label>
+        <span>Unidad involucrada:</span>
+        <select [value]="unidadId()" (change)="unidadId.set(+$any($event.target).value)">
+          @for (u of api.unidades(); track u.id) {
+            <option [value]="u.id">{{ u.numeroEconomico }} - {{ u.nombreRuta }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        <span>Tipo de incidencia:</span>
+        <select [value]="tipo()" (change)="tipo.set($any($event.target).value)">
+          <option value="Trafico">Tráfico pesado</option>
+          <option value="Retraso">Retraso de unidad</option>
+          <option value="Desvio">Desvío de ruta</option>
+          <option value="Falla">Falla mecánica</option>
+        </select>
+      </label>
+    </div>
+
+    <label>
+      <span>Descripción breve (calle o referencia en Teziutlán):</span>
+      <input
+        type="text"
+        required
+        placeholder="Ej. Tráfico detenido frente a Catedral..."
+        [value]="descripcion()"
+        (input)="descripcion.set($any($event.target).value)"
+      />
+    </label>
+
+    <button type="submit">Publicar Reporte</button>
+
+    @if (mensajeExito(); as ok) {
+      <p class="exito">{{ ok }}</p>
+    }
+  </form>
+
+  <div class="filtro-barra">
+    <h3>Historial de Reportes</h3>
+    <select [value]="filtroTipo()" (change)="cambiarFiltro($any($event.target).value)">
+      <option value="TODOS">Todos los tipos</option>
+      <option value="Trafico">Tráfico</option>
+      <option value="Retraso">Retraso</option>
+      <option value="Desvio">Desvío</option>
+      <option value="Falla">Falla</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha / Hora</th>
+        <th>Unidad</th>
+        <th>Tipo</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (inc of incidenciasFiltradas(); track inc.id) {
+        <tr>
+          <td>{{ inc.fechaHora }}</td>
+          <td>Unidad #{{ inc.unidadId }}</td>
+          <td><strong>{{ inc.tipo }}</strong></td>
+          <td>{{ inc.descripcion }}</td>
+          <td>{{ inc.estado }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

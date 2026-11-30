@@ -1,1 +1,47 @@
-<p>inicio works!</p>
+<section class="hero">
+  <div class="hero-texto">
+    <span class="chip">Teziutlán, Puebla • Tiempo Real</span>
+    <h1>Consulta tu combi antes de salir a la parada</h1>
+    <p>
+      Visualiza ubicaciones en vivo, tarifas oficiales, rutas favoritas e incidencias viales
+      en toda la ciudad.
+    </p>
+
+    <div class="hero-botones">
+      <a routerLink="/mapa-vivo" class="btn-primario">Ver Mapa en Vivo</a>
+      <a routerLink="/rutas" class="btn-secundario">Explorar Rutas</a>
+    </div>
+  </div>
+
+  <div class="hero-estado">
+    <h3>Estado del Sistema</h3>
+    <ul>
+      <li>Conexión SignalR: <strong>{{ socket.estado() }}</strong></li>
+      <li>Rutas registradas: <strong>{{ api.rutas().length }}</strong></li>
+      <li>Unidades en sistema: <strong>{{ api.unidades().length }}</strong></li>
+      <li>Reportes activos: <strong>{{ api.incidencias().length }}</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque-favoritas">
+  <h2>Tus Rutas Favoritas (LocalStorage)</h2>
+
+  @if (rutasFavoritasDetalle().length === 0) {
+    <p class="vacio">
+      Aún no tienes rutas guardadas. Marca alguna con ★ en la sección de
+      <a routerLink="/rutas">Rutas</a>.
+    </p>
+  } @else {
+    <div class="grid-favoritas">
+      @for (ruta of rutasFavoritasDetalle(); track ruta.id) {
+        <article class="tarjeta-fav" [style.border-left-color]="ruta.color">
+          <h3>{{ ruta.nombre }}</h3>
+          <p>{{ ruta.origen }} ➔ {{ ruta.destino }}</p>
+          <span class="tarifa">${{ ruta.tarifa.toFixed(2) }} MXN</span>
+          <a [routerLink]="['/detalle-ruta', ruta.id]">Ver unidades ➔</a>
+        </article>
+      }
+    </div>
+  }
+</section>

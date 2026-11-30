@@ -1,1 +1,29 @@
-<p>mapa-vivo works!</p>
+<section class="contenedor-mapa">
+  <header class="barra-superior">
+    <div>
+      <h2>Mapa en Vivo - Teziutlán</h2>
+      <span class="badge" [class.activo]="socket.estado() === 'conectado'">
+        SignalR: {{ socket.estado() }}
+      </span>
+    </div>
+
+    <div class="controles">
+      <select [value]="rutaFiltro()" (change)="cambiarFiltro($any($event.target).value)">
+        <option value="TODAS">Todas las rutas</option>
+        @for (r of api.rutas(); track r.id) {
+          <option [value]="r.nombre">{{ r.nombre }}</option>
+        }
+      </select>
+
+      <button type="button" (click)="centrarEnMi()">Mi ubicación</button>
+    </div>
+  </header>
+
+  @if (socket.alertaEnVivo(); as alerta) {
+    <div class="alerta-vivo">
+      ⚠️ <strong>{{ alerta.tipo }}:</strong> {{ alerta.descripcion }} ({{ alerta.fechaHora }})
+    </div>
+  }
+
+  <div id="mapa-teziutlan"></div>
+</section>

@@ -1,15 +1,38 @@
-<nav style="display: flex; gap: 12px; padding: 12px; background: #1e293b; color: white; flex-wrap: wrap;">
-  <a routerLink="/inicio" style="color: white; text-decoration: none;">Inicio</a>
-  <a routerLink="/login" style="color: white; text-decoration: none;">Login</a>
-  <a routerLink="/registro" style="color: white; text-decoration: none;">Registro</a>
-  <a routerLink="/mapa-vivo" style="color: white; text-decoration: none;">Mapa Vivo</a>
-  <a routerLink="/rutas" style="color: white; text-decoration: none;">Rutas</a>
-  <a routerLink="/panel-chofer" style="color: white; text-decoration: none;">Panel Chofer</a>
-  <a routerLink="/incidencias" style="color: white; text-decoration: none;">Incidencias</a>
-  <a routerLink="/dashboard" style="color: white; text-decoration: none;">Dashboard</a>
-  <a routerLink="/perfil" style="color: white; text-decoration: none;">Perfil</a>
-</nav>
+<header class="navbar">
+  <div class="navbar-marca">
+    <a routerLink="/inicio" (click)="cerrarMenu()" class="logo">
+      <span>ChecTez</span>
+    </a>
 
-<main style="padding: 16px;">
+    <button type="button" class="btn-hamburguesa" (click)="toggleMenu()" aria-label="Abrir menú">
+      ☰
+    </button>
+  </div>
+
+  <nav class="navbar-links" [class.abierto]="menuAbierto()">
+    <a routerLink="/inicio" routerLinkActive="activo" (click)="cerrarMenu()">Inicio</a>
+    <a routerLink="/mapa-vivo" routerLinkActive="activo" (click)="cerrarMenu()">Mapa en Vivo</a>
+    <a routerLink="/rutas" routerLinkActive="activo" (click)="cerrarMenu()">Rutas</a>
+    <a routerLink="/incidencias" routerLinkActive="activo" (click)="cerrarMenu()">Incidencias</a>
+    <a routerLink="/panel-chofer" routerLinkActive="activo" (click)="cerrarMenu()">Panel Chofer</a>
+    <a routerLink="/dashboard" routerLinkActive="activo" (click)="cerrarMenu()">Dashboard</a>
+
+    <span class="separador"></span>
+
+    @if (storage.usuarioActual(); as usuario) {
+      <a routerLink="/perfil" routerLinkActive="activo" (click)="cerrarMenu()" class="link-usuario">
+        👤 {{ usuario.nombre }}
+      </a>
+      <button type="button" class="btn-salir" (click)="cerrarSesion()">Salir</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="activo" (click)="cerrarMenu()">Iniciar Sesión</a>
+      <a routerLink="/registro" routerLinkActive="activo" (click)="cerrarMenu()" class="btn-registro">
+        Registrarse
+      </a>
+    }
+  </nav>
+</header>
+
+<main class="contenido-principal">
   <router-outlet />
 </main>

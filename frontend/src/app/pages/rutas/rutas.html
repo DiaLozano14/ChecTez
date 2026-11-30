@@ -1,1 +1,62 @@
-<p>rutas works!</p>
+<section class="rutas-page">
+  <header class="cabecera">
+    <h2>Rutas de Transporte Público</h2>
+    <input
+      type="search"
+      placeholder="Buscar por ruta, origen o destino..."
+      [value]="busqueda()"
+      (input)="busqueda.set($any($event.target).value)"
+    />
+  </header>
+
+  @if (api.cargando()) {
+    <p>Cargando rutas desde SQL Server...</p>
+  }
+
+  @if (api.error(); as err) {
+    <p class="error">{{ err }}</p>
+  }
+
+  <div class="tabla-contenedor">
+    <table>
+      <thead>
+        <tr>
+          <th>Fav</th>
+          <th>Ruta</th>
+          <th>Origen</th>
+          <th>Destino</th>
+          <th>Tarifa</th>
+          <th>Estatus</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rutasFiltradas(); track r.id) {
+          <tr>
+            <td>
+              <button
+                type="button"
+                class="btn-fav"
+                [class.activa]="esFavorita(r.id)"
+                (click)="storage.toggleFavorita(r.id)"
+              >
+                {{ esFavorita(r.id) ? '★' : '☆' }}
+              </button>
+            </td>
+            <td>
+              <span class="punto-color" [style.background]="r.color"></span>
+              <strong>{{ r.nombre }}</strong>
+            </td>
+            <td>{{ r.origen }}</td>
+            <td>{{ r.destino }}</td>
+            <td>${{ r.tarifa.toFixed(2) }}</td>
+            <td>{{ r.activa ? 'Activa' : 'Suspendida' }}</td>
+            <td>
+              <a [routerLink]="['/detalle-ruta', r.id]" class="btn-detalle">Detalle</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

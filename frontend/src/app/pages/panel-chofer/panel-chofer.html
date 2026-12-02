@@ -1,1 +1,32 @@
-<p>panel-chofer works!</p>
+<section class="panel-chofer">
+  <h2>Panel de Operador (Chofer)</h2>
+  <p>Estado WebSocket: <strong>{{ socket.estado() }}</strong></p>
+
+  <label class="campo">
+    <span>Selecciona tu unidad asignada:</span>
+    <select [value]="unidadSeleccionadaId()" (change)="unidadSeleccionadaId.set(+$any($event.target).value)">
+      @for (u of api.unidades(); track u.id) {
+        <option [value]="u.id">{{ u.numeroEconomico }} ({{ u.placas }}) - {{ u.nombreRuta }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="acciones">
+    <button type="button" class="btn-gps" (click)="iniciarGpsReal()" [disabled]="transmitiendoGps()">
+      Transmitir GPS Real
+    </button>
+
+    <button type="button" class="btn-sim" (click)="iniciarSimulacion()" [disabled]="simulando()">
+      Simular Recorrido Teziutlán
+    </button>
+
+    <button type="button" class="btn-stop" (click)="detenerTodo()">
+      Detener Transmisión
+    </button>
+  </div>
+
+  <div class="estado-envio">
+    <strong>Última coordenada enviada:</strong>
+    <p>{{ ultimoEnvio() }}</p>
+  </div>
+</section>

@@ -1,15 +1,25 @@
-<nav style="display: flex; gap: 12px; padding: 12px; background: #1e293b; color: white; flex-wrap: wrap;">
-  <a routerLink="/inicio" style="color: white; text-decoration: none;">Inicio</a>
-  <a routerLink="/login" style="color: white; text-decoration: none;">Login</a>
-  <a routerLink="/registro" style="color: white; text-decoration: none;">Registro</a>
-  <a routerLink="/mapa-vivo" style="color: white; text-decoration: none;">Mapa Vivo</a>
-  <a routerLink="/rutas" style="color: white; text-decoration: none;">Rutas</a>
-  <a routerLink="/panel-chofer" style="color: white; text-decoration: none;">Panel Chofer</a>
-  <a routerLink="/incidencias" style="color: white; text-decoration: none;">Incidencias</a>
-  <a routerLink="/dashboard" style="color: white; text-decoration: none;">Dashboard</a>
-  <a routerLink="/perfil" style="color: white; text-decoration: none;">Perfil</a>
-</nav>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">Teziutlán</span>
+    <a routerLink="/inicio" class="brand-name">ChecTez</a>
+  </div>
 
-<main style="padding: 16px;">
+  <nav class="nav-links" aria-label="Navegación principal">
+    <a routerLink="/inicio" routerLinkActive="active">Inicio</a>
+    <a routerLink="/mapa-vivo" routerLinkActive="active">Mapa en vivo</a>
+    <a routerLink="/rutas" routerLinkActive="active">Rutas</a>
+    <a routerLink="/incidencias" routerLinkActive="active">Incidencias</a>
+    <a routerLink="/panel-chofer" routerLinkActive="active">Panel Chofer</a>
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/perfil" routerLinkActive="active">Perfil</a>
+  </nav>
+
+  <div class="auth-actions">
+    <a routerLink="/login" routerLinkActive="active" class="btn-outline">Entrar</a>
+    <a routerLink="/registro" routerLinkActive="active" class="btn-primary">Registrarse</a>
+  </div>
+</header>
+
+<main class="main-container">
   <router-outlet />
 </main>

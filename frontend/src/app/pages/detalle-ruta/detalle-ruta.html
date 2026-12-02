@@ -1,1 +1,48 @@
-<p>detalle-ruta works!</p>
+<section class="detalle-page">
+  <a routerLink="/rutas" class="volver">← Volver a todas las rutas</a>
+
+  @if (rutaActual(); as ruta) {
+    <article class="ficha-ruta" [style.border-top-color]="ruta.color">
+      <div class="ficha-header">
+        <div>
+          <h2>{{ ruta.nombre }}</h2>
+          <p>{{ ruta.origen }} ➔ {{ ruta.destino }}</p>
+        </div>
+
+        <button type="button" (click)="storage.toggleFavorita(ruta.id)">
+          {{ storage.rutasFavoritas().includes(ruta.id) ? '★ En Favoritas' : '☆ Guardar Favorita' }}
+        </button>
+      </div>
+
+      <div class="datos-grid">
+        <div><span>Tarifa oficial:</span> <strong>${{ ruta.tarifa.toFixed(2) }} MXN</strong></div>
+        <div><span>Estado:</span> <strong>{{ ruta.activa ? 'En operación' : 'Inactiva' }}</strong></div>
+        <div><span>Unidades asignadas:</span> <strong>{{ unidadesDeRuta().length }}</strong></div>
+      </div>
+
+      <a routerLink="/mapa-vivo" class="btn-mapa">Rastrear unidades en el mapa</a>
+    </article>
+
+    <h3>Unidades asignadas a esta ruta</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Unidad</th>
+          <th>Placas</th>
+          <th>Estatus</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of unidadesDeRuta(); track u.id) {
+          <tr>
+            <td>{{ u.numeroEconomico }}</td>
+            <td>{{ u.placas }}</td>
+            <td>{{ u.enServicio ? 'En Servicio' : 'Fuera de Servicio' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>Cargando información de la ruta...</p>
+  }
+</section>

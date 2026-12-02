@@ -1,1 +1,43 @@
-<p>login works!</p>
+<section class="auth-card">
+  <h2>Iniciar Sesión en ChecTez</h2>
+  <p>Tu sesión se guarda de forma persistente mediante <strong>Cookies</strong>.</p>
+
+  <form (submit)="iniciarSesion($event)">
+    <label>
+      <span>Correo electrónico:</span>
+      <input
+        type="email"
+        required
+        [value]="correo()"
+        (input)="correo.set($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      <span>Contraseña:</span>
+      <input
+        type="password"
+        required
+        [value]="password()"
+        (input)="password.set($any($event.target).value)"
+      />
+    </label>
+
+    @if (api.error(); as err) {
+      <p class="error">{{ err }}</p>
+    }
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  <div class="demos">
+    <small>Accesos rápidos de prueba (clave: 123456):</small>
+    <div class="botones-demo">
+      <button type="button" (click)="llenarDemo('pasajero@chectez.mx')">Pasajero</button>
+      <button type="button" (click)="llenarDemo('chofer1@chectez.mx')">Chofer</button>
+      <button type="button" (click)="llenarDemo('admin@chectez.mx')">Admin</button>
+    </div>
+  </div>
+
+  <p class="pie-auth">¿No tienes cuenta? <a routerLink="/registro">Regístrate aquí</a></p>
+</section>

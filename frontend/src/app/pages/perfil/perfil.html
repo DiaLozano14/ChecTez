@@ -1,1 +1,33 @@
-<p>perfil works!</p>
+<section class="perfil-card">
+  <h2>Perfil de Usuario</h2>
+
+  @if (storage.usuarioActual(); as user) {
+    <div class="datos-usuario">
+      <p><strong>Nombre:</strong> {{ user.nombre }}</p>
+      <p><strong>Correo:</strong> {{ user.correo }}</p>
+      <p><strong>Rol:</strong> {{ user.rol }}</p>
+      <p><small>Sesión activa almacenada mediante Cookies del navegador.</small></p>
+    </div>
+
+    <h3>Rutas guardadas en Favoritas (LocalStorage)</h3>
+    @if (misRutasFavoritas().length === 0) {
+      <p>No tienes rutas favoritas guardadas.</p>
+    } @else {
+      <ul>
+        @for (r of misRutasFavoritas(); track r.id) {
+          <li>
+            <strong>{{ r.nombre }}</strong> ({{ r.origen }} ➔ {{ r.destino }})
+            <button type="button" class="btn-quitar" (click)="storage.toggleFavorita(r.id)">
+              Quitar
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    <button type="button" class="btn-cerrar" (click)="cerrarSesion()">Cerrar Sesión</button>
+  } @else {
+    <p>No hay una sesión activa en Cookies.</p>
+    <a routerLink="/login" class="btn-login">Ir a Iniciar Sesión</a>
+  }
+</section>

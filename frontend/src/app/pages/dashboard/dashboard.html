@@ -1,1 +1,35 @@
-<p>dashboard works!</p>
+<section class="dashboard">
+  <h2>Estadísticas del Transporte en Teziutlán</h2>
+
+  <div class="tarjetas-resumen">
+    <div class="kpi">
+      <span>Rutas activas</span>
+      <strong>{{ api.rutas().length }}</strong>
+    </div>
+    <div class="kpi">
+      <span>Unidades registradas</span>
+      <strong>{{ api.unidades().length }}</strong>
+    </div>
+    <div class="kpi">
+      <span>Incidencias reportadas</span>
+      <strong>{{ api.incidencias().length }}</strong>
+    </div>
+  </div>
+
+  <div class="grid-graficas">
+    <article class="card-grafica">
+      <h3>1. Unidades por Ruta</h3>
+      <canvas #graficaRutas></canvas>
+    </article>
+
+    <article class="card-grafica">
+      <h3>2. Incidencias por Tipo</h3>
+      <canvas #graficaIncidencias></canvas>
+    </article>
+
+    <article class="card-grafica">
+      <h3>3. Disponibilidad de Flotilla</h3>
+      <canvas #graficaServicio></canvas>
+    </article>
+  </div>
+</section>
